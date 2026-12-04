@@ -154,36 +154,7 @@ CCNA2:
 | 4.2.7 Packet Tracer - Configure Router-on-a-Stick Inter-VLAN Routing | Ano           | Ne   |                           | Ano        |
 | 4.2.8 Lab - Configure Router-on-a-Stick Inter-VLAN Routing   | Ne            | Ano  |                           | Ano        |
 | 4.3.8 Packet Tracer - Configure Layer 3 Switching and Inter-VLAN Routing | Ano           | Ne   |                           | Ano        |
-|                                                              |               |      |                           |            |
-|                                                              |               |      |                           |            |
-|                                                              |               |      |                           |            |
-|                                                              |               |      |                           |            |
-|                                                              |               |      |                           |            |
-|                                                              |               |      |                           |            |
-|                                                              |               |      |                           |            |
-|                                                              |               |      |                           |            |
-|                                                              |               |      |                           |            |
-|                                                              |               |      |                           |            |
-|                                                              |               |      |                           |            |
-|                                                              |               |      |                           |            |
-|                                                              |               |      |                           |            |
-|                                                              |               |      |                           |            |
-|                                                              |               |      |                           |            |
-|                                                              |               |      |                           |            |
-|                                                              |               |      |                           |            |
-|                                                              |               |      |                           |            |
-|                                                              |               |      |                           |            |
-|                                                              |               |      |                           |            |
-|                                                              |               |      |                           |            |
-|                                                              |               |      |                           |            |
-|                                                              |               |      |                           |            |
-|                                                              |               |      |                           |            |
-|                                                              |               |      |                           |            |
-|                                                              |               |      |                           |            |
-|                                                              |               |      |                           |            |
-|                                                              |               |      |                           |            |
-|                                                              |               |      |                           |            |
-|                                                              |               |      |                           |            |
-|                                                              |               |      |                           |            |
-|                                                              |               |      |                           |            |
-|                                                              |               |      |                           |            |
+| 4.4.8 Packet Tracer - Troubleshoot Inter-VLAN Routing        | Ano           |      |                           | Ne         |
+| 4.4.9 Lab - Troubleshoot Inter-VLAN Routing                  | Ano           | Ano  |                           | Ne         |
+| 4.5.1 Packet Tracer - Inter-VLAN Routing Challenge           | Ano           | Ne   |                           | Ne         |
+| 4.5.2 Lab - Implement Inter-VLAN Routing                     | Ne            | Ano  |                           | Ne         |
