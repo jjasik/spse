@@ -74,7 +74,6 @@ Viz.stránky progresu u jednotlivých tříd.
 ##### Cvičení
 
 - [Astabilní klopný obvod](bloky/cviceni/astabilni-klopny-obvod/readme.md)
-- [Dekodér a 7-segmentový displej](bloky/cviceni/dekoder-sedm-segment/readme.md)
 - [Klopný obvod RS pomocí hradel](bloky/cviceni/klopny-obvod-r-s/readme.md)
 - [Klopný obvod D pomocí hradel](bloky/cviceni/klopny-obvod-d/readme.md)
 - [Klopný obvod D pomocí IO 7474](bloky/cviceni/klopny-obvod-d-7474/readme.md)
