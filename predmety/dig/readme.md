@@ -73,7 +73,6 @@ Viz.stránky progresu u jednotlivých tříd.
 
 ##### Cvičení
 
-- [Logická funkce](bloky/cviceni/logicka-funkce/readme.md)
 - [Astabilní klopný obvod](bloky/cviceni/astabilni-klopny-obvod/readme.md)
 - [Dekodér a 7-segmentový displej](bloky/cviceni/dekoder-sedm-segment/readme.md)
 - [Klopný obvod RS pomocí hradel](bloky/cviceni/klopny-obvod-r-s/readme.md)
