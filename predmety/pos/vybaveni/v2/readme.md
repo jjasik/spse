@@ -37,6 +37,11 @@ Každá skříň obsahuje zhruba tuto sestavu 4 krát (tj. učebna celkově 2 sk
 - do PC je potřeba se přihlásit pomocí osobního účtu, ten Vám zajistí, že budete tzv. síťoví administrátoři tj. můžete měnit nastavení síťových adapterů (opět: neměnit nastavení adaptéru "WAN")
 - pokud se zařízení ptá po připojení např. přes konzoli na tzv. "initial configuration" doporučení je No, tj. neprocházet tento konfigurační průvodce
 - pokud po připojení např. přes konzoli k zařízení nepozorujete žádnou aktivitu je třeba stisknout např.jednou klávesu "Enter" a počkat na zobrazení promptu od zařízení (pravděpodobně jste se připojili, již po dokončené boot sekvenci a zařízení aktivně naslouchá na nové příkazy)
+- pokud není zařízení v továrním nastavení (lze poznat např.tím jestli nabízí tzv. konfigurační průvodce po bootu): vymažte konfiguraci a proveďte reload (tj.vymazat jak running-config tak i nastavení VLAN - pozor ty jsou v separátním souboru na FLASH)
+  1. CISCO CATALYST 2960: [Factory Default](https://niksec.com/how-to-reset-cisco-catalyst-2960-switches-to-factory-default/)
+
+- pokud úloha uvádí běžné administrátorské kroky typu nastavení hesel, uvítacích bannerů apod., ty není potřeba provádět, pokud se nedohodneme jinak, cílem úlohy je demonstrovat právě probíranou funkčnost a ne se věnovat celkovému nastavení přístroje v každé úloze (nastavení typu **hostname** je samozřejmě žádáné vždy)
+- pro oveření správného nastavení síťových adapterů na PC a jejich stavu je doporučeno používat příkaz IPCONFIG (bylo zjištěno, že nastavení v rámci GUI oken se ne vždy dobře propíše do reálného nastavení adaptéru)
 
 #### Upozornění
 
