@@ -1,0 +1,400 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1270" viewBox="0 0 1400 1270" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="aGray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+    <marker id="aBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f6fd1"/></marker>
+    <marker id="aRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d1361f"/></marker>
+    <marker id="aOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e08a00"/></marker>
+    <style>
+      .panel { fill:#fafafa; stroke:#bbb; stroke-width:1.2; }
+      .ptitle { font-size:17px; font-weight:bold; }
+      .box { fill:#fff; stroke:#777; stroke-width:1.2; }
+      .boxB { fill:#e8f1fc; stroke:#1f6fd1; stroke-width:1.4; }
+      .boxR { fill:#fdecea; stroke:#d1361f; stroke-width:1.4; }
+      .boxO { fill:#fff4e0; stroke:#e08a00; stroke-width:1.4; }
+      .boxG { fill:#eef7ee; stroke:#3a8a3a; stroke-width:1.4; }
+      .code { font-family: Consolas, 'Courier New', monospace; font-size:13px; }
+      .small { font-size:11.5px; fill:#444; }
+      .tiny { font-size:10.5px; fill:#666; }
+      .lnG { stroke:#555; stroke-width:1.5; fill:none; marker-end:url(#aGray); }
+      .lnB { stroke:#1f6fd1; stroke-width:2.2; fill:none; marker-end:url(#aBlue); }
+      .lnR { stroke:#d1361f; stroke-width:2.2; fill:none; marker-end:url(#aRed); }
+      .lnO { stroke:#e08a00; stroke-width:2.4; fill:none; stroke-dasharray:8 4; marker-end:url(#aOrange); }
+      .yes { font-size:11px; fill:#2a7a2a; font-weight:bold; }
+      .no { font-size:11px; fill:#b02020; font-weight:bold; }
+      .badge { fill:#e08a00; }
+      .badgeT { fill:#fff; font-size:11px; font-weight:bold; text-anchor:middle; }
+      .segOn { fill:#e02020; }
+      .segOff { fill:#eadada; }
+    </style>
+  </defs>
+
+  <rect width="1400" height="1270" fill="#ffffff"/>
+
+  <!-- ===== Nadpis ===== -->
+  <text x="700" y="34" text-anchor="middle" font-size="22" font-weight="bold">main.c (ATmega2560) – čítač 0–9 na 7segmentovém displeji, ovládaný tlačítky přes přerušení PCINT2</text>
+  <text x="700" y="58" text-anchor="middle" class="small">
+    <tspan fill="#1f6fd1" font-weight="bold">modrá</tspan> = čtení / výstup v hlavní smyčce ·
+    <tspan fill="#d1361f" font-weight="bold">červená</tspan> = zápis z přerušení ·
+    <tspan fill="#e08a00" font-weight="bold">oranžová</tspan> = cesta přerušení (asynchronní událost) ·
+    <tspan fill="#e08a00" font-weight="bold">A B C</tspan> = registry nastavené v main()
+  </text>
+
+  <!-- ================================================================ -->
+  <!-- ===== Panel: main() ===== -->
+  <rect class="panel" x="30" y="80" width="380" height="655" rx="10"/>
+  <rect x="30" y="80" width="380" height="36" rx="10" fill="#1f6fd1"/>
+  <rect x="30" y="100" width="380" height="16" fill="#1f6fd1"/>
+  <text x="220" y="104" text-anchor="middle" class="ptitle" fill="#fff">main()  – hlavní program</text>
+
+  <text x="50" y="136" class="small" font-weight="bold">1) Inicializace (proběhne jednou)</text>
+
+  <rect class="box" x="50" y="145" width="340" height="34" rx="5"/>
+  <text x="62" y="160" class="code">DDRK = 0x00;</text>
+  <text x="62" y="174" class="tiny">PORTK = vstup (tlačítka na PK6, PK7)</text>
+
+  <rect class="box" x="50" y="187" width="340" height="34" rx="5"/>
+  <text x="62" y="202" class="code">DDRB = 0xFF;</text>
+  <text x="62" y="216" class="tiny">PORTB = výstup → segmenty a–g, dp</text>
+
+  <rect class="box" x="50" y="229" width="340" height="34" rx="5"/>
+  <text x="62" y="244" class="code">DDRD = 0xFF;</text>
+  <text x="62" y="258" class="tiny">PORTD = výstup → výběr pozice displeje</text>
+
+  <rect class="box" x="50" y="271" width="340" height="34" rx="5"/>
+  <text x="62" y="286" class="code">PORTD = 0b11011111;</text>
+  <text x="62" y="300" class="tiny">PD5 = 0 → aktivní jedna pozice displeje</text>
+
+  <rect class="boxO" x="50" y="313" width="340" height="34" rx="5"/>
+  <text x="62" y="328" class="code">PCICR |= (1&lt;&lt;PCIE2);</text>
+  <text x="62" y="342" class="tiny">povolí skupinu přerušení PCINT16–23 (= PORTK)</text>
+  <circle class="badge" cx="374" cy="330" r="9"/><text class="badgeT" x="374" y="334">A</text>
+
+  <rect class="boxO" x="50" y="355" width="340" height="34" rx="5"/>
+  <text x="62" y="370" class="code">PCMSK2 |= PCINT23 | PCINT22;</text>
+  <text x="62" y="384" class="tiny">maska: sledovat jen PK7 a PK6</text>
+  <circle class="badge" cx="374" cy="372" r="9"/><text class="badgeT" x="374" y="376">B</text>
+
+  <rect class="boxO" x="50" y="397" width="340" height="34" rx="5"/>
+  <text x="62" y="412" class="code">sei();</text>
+  <text x="62" y="426" class="tiny">globální povolení přerušení (SREG.I = 1)</text>
+  <circle class="badge" cx="374" cy="414" r="9"/><text class="badgeT" x="374" y="418">C</text>
+
+  <line class="lnG" x1="220" y1="431" x2="220" y2="478"/>
+
+  <text x="50" y="470" class="small" font-weight="bold">2) Nekonečná smyčka</text>
+
+  <rect class="box" x="90" y="480" width="260" height="34" rx="17"/>
+  <text x="220" y="502" text-anchor="middle" class="code" font-weight="bold">while (1)</text>
+  <line class="lnG" x1="220" y1="514" x2="220" y2="538"/>
+
+  <rect class="boxB" x="90" y="540" width="260" height="40" rx="5"/>
+  <text x="220" y="558" text-anchor="middle" class="code" font-weight="bold">PORTB = cisla[pocitadlo];</text>
+  <text x="220" y="573" text-anchor="middle" class="tiny">přečte čítač, převede na kód, zapíše na port</text>
+
+  <!-- smyčka zpět -->
+  <path class="lnG" d="M90,560 H65 V497 H88"/>
+  <text x="60" y="532" class="tiny" transform="rotate(-90 60 532)" text-anchor="middle">opakuj</text>
+
+  <text x="50" y="618" class="small">• smyčka běží neustále a stále dokola</text>
+  <text x="50" y="636" class="small">  obnovuje displej podle hodnoty pocitadlo</text>
+  <text x="50" y="656" class="small">• sama hodnotu NEMĚNÍ – jen ji čte</text>
+  <text x="50" y="676" class="small">• kdykoli může být přerušena (⚡) a po</text>
+  <text x="50" y="694" class="small">  návratu z ISR pokračuje tam, kde skončila</text>
+  <text x="50" y="714" class="tiny">(_delay_ms(100) ve smyčce je zakomentováno)</text>
+
+  <!-- ================================================================ -->
+  <!-- ===== Panel: sdílená data ===== -->
+  <rect class="panel" x="470" y="80" width="420" height="655" rx="10"/>
+  <rect x="470" y="80" width="420" height="36" rx="10" fill="#555"/>
+  <rect x="470" y="100" width="420" height="16" fill="#555"/>
+  <text x="680" y="104" text-anchor="middle" class="ptitle" fill="#fff">Sdílená data (RAM) – vazba main ⇄ ISR</text>
+
+  <rect class="boxG" x="500" y="140" width="360" height="78" rx="8" stroke-width="2.2"/>
+  <text x="680" y="164" text-anchor="middle" class="code" font-weight="bold" font-size="15">volatile unsigned char pocitadlo = 0;</text>
+  <text x="680" y="186" text-anchor="middle" class="small">rozsah 0 … 9 · <tspan fill="#d1361f" font-weight="bold">zapisuje ISR</tspan> · <tspan fill="#1f6fd1" font-weight="bold">čte main</tspan></text>
+  <text x="680" y="206" text-anchor="middle" class="tiny">volatile = kompilátor musí hodnotu vždy znovu číst z RAM</text>
+
+  <line class="lnB" x1="680" y1="218" x2="680" y2="250"/>
+  <text x="688" y="238" class="small" fill="#1f6fd1">index do tabulky</text>
+
+  <text x="680" y="264" text-anchor="middle" class="small" font-weight="bold">unsigned char cisla[16] – převod číslo → kód 7segmentu</text>
+  <text x="680" y="280" text-anchor="middle" class="tiny">(společná anoda: bit = 0 → segment svítí)</text>
+
+  <!-- tabulka 0..7 -->
+  <g class="code" text-anchor="middle">
+    <g font-size="12">
+      <rect class="boxB" x="492" y="300" width="47" height="46"/><text x="515" y="316" class="tiny">[0]</text><text x="515" y="336">C0</text>
+      <rect class="boxB" x="539" y="300" width="47" height="46"/><text x="562" y="316" class="tiny">[1]</text><text x="562" y="336">F9</text>
+      <rect class="boxB" x="586" y="300" width="47" height="46"/><text x="609" y="316" class="tiny">[2]</text><text x="609" y="336">A4</text>
+      <rect class="boxB" x="633" y="300" width="47" height="46" stroke-width="3"/><text x="656" y="316" class="tiny">[3]</text><text x="656" y="336" font-weight="bold">B0</text>
+      <rect class="boxB" x="680" y="300" width="47" height="46"/><text x="703" y="316" class="tiny">[4]</text><text x="703" y="336">99</text>
+      <rect class="boxB" x="727" y="300" width="47" height="46"/><text x="750" y="316" class="tiny">[5]</text><text x="750" y="336">92</text>
+      <rect class="boxB" x="774" y="300" width="47" height="46"/><text x="797" y="316" class="tiny">[6]</text><text x="797" y="336">82</text>
+      <rect class="boxB" x="821" y="300" width="47" height="46"/><text x="844" y="316" class="tiny">[7]</text><text x="844" y="336">D8</text>
+      <!-- 8..15 -->
+      <rect class="boxB" x="492" y="352" width="47" height="46"/><text x="515" y="368" class="tiny">[8]</text><text x="515" y="388">80</text>
+      <rect class="boxB" x="539" y="352" width="47" height="46"/><text x="562" y="368" class="tiny">[9]</text><text x="562" y="388">90</text>
+      <rect fill="#eee" stroke="#bbb" x="586" y="352" width="47" height="46"/><text x="609" y="368" class="tiny">[A]</text><text x="609" y="388" fill="#999">88</text>
+      <rect fill="#eee" stroke="#bbb" x="633" y="352" width="47" height="46"/><text x="656" y="368" class="tiny">[b]</text><text x="656" y="388" fill="#999">83</text>
+      <rect fill="#eee" stroke="#bbb" x="680" y="352" width="47" height="46"/><text x="703" y="368" class="tiny">[C]</text><text x="703" y="388" fill="#999">C6</text>
+      <rect fill="#eee" stroke="#bbb" x="727" y="352" width="47" height="46"/><text x="750" y="368" class="tiny">[d]</text><text x="750" y="388" fill="#999">A1</text>
+      <rect fill="#eee" stroke="#bbb" x="774" y="352" width="47" height="46"/><text x="797" y="368" class="tiny">[E]</text><text x="797" y="388" fill="#999">86</text>
+      <rect fill="#eee" stroke="#bbb" x="821" y="352" width="47" height="46"/><text x="844" y="368" class="tiny">[F]</text><text x="844" y="388" fill="#999">8E</text>
+    </g>
+  </g>
+  <text x="727" y="414" text-anchor="middle" class="tiny">A–F (šedé) jsou v tabulce, ale čítač je omezen na 0–9 → nepoužijí se</text>
+
+  <!-- příklad dekódování -->
+  <text x="492" y="448" class="small" font-weight="bold">Příklad: pocitadlo = 3 → cisla[3] = 0xB0</text>
+  <g text-anchor="middle" class="code" font-size="12">
+    <rect class="box" x="492" y="460" width="32" height="22"/><text x="508" y="475">dp</text>
+    <rect class="box" x="524" y="460" width="32" height="22"/><text x="540" y="475">g</text>
+    <rect class="box" x="556" y="460" width="32" height="22"/><text x="572" y="475">f</text>
+    <rect class="box" x="588" y="460" width="32" height="22"/><text x="604" y="475">e</text>
+    <rect class="box" x="620" y="460" width="32" height="22"/><text x="636" y="475">d</text>
+    <rect class="box" x="652" y="460" width="32" height="22"/><text x="668" y="475">c</text>
+    <rect class="box" x="684" y="460" width="32" height="22"/><text x="700" y="475">b</text>
+    <rect class="box" x="716" y="460" width="32" height="22"/><text x="732" y="475">a</text>
+    <rect class="box" x="492" y="482" width="32" height="24"/><text x="508" y="499">1</text>
+    <rect fill="#fdd" stroke="#777" x="524" y="482" width="32" height="24"/><text x="540" y="499" font-weight="bold">0</text>
+    <rect class="box" x="556" y="482" width="32" height="24"/><text x="572" y="499">1</text>
+    <rect class="box" x="588" y="482" width="32" height="24"/><text x="604" y="499">1</text>
+    <rect fill="#fdd" stroke="#777" x="620" y="482" width="32" height="24"/><text x="636" y="499" font-weight="bold">0</text>
+    <rect fill="#fdd" stroke="#777" x="652" y="482" width="32" height="24"/><text x="668" y="499" font-weight="bold">0</text>
+    <rect fill="#fdd" stroke="#777" x="684" y="482" width="32" height="24"/><text x="700" y="499" font-weight="bold">0</text>
+    <rect fill="#fdd" stroke="#777" x="716" y="482" width="32" height="24"/><text x="732" y="499" font-weight="bold">0</text>
+  </g>
+  <text x="492" y="524" class="tiny">PB7 … PB0 · svítí a, b, c, d, g</text>
+  <text x="776" y="487" font-size="22" fill="#555">→</text>
+
+  <!-- 7seg glyf "3" -->
+  <g transform="translate(810,448)">
+    <polygon class="segOn"  points="8,0 42,0 36,6 14,6"/>          <!-- a -->
+    <polygon class="segOn"  points="44,2 44,38 38,34 38,8"/>        <!-- b -->
+    <polygon class="segOn"  points="44,42 44,78 38,72 38,46"/>      <!-- c -->
+    <polygon class="segOn"  points="8,80 42,80 36,74 14,74"/>       <!-- d -->
+    <polygon fill="#e4e4e4" points="6,42 6,78 12,72 12,46"/>        <!-- e -->
+    <polygon fill="#e4e4e4" points="6,2 6,38 12,34 12,8"/>          <!-- f -->
+    <polygon class="segOn"  points="10,40 14,37 36,37 40,40 36,43 14,43"/> <!-- g -->
+  </g>
+
+  <rect x="492" y="560" width="376" height="160" rx="6" fill="#fff" stroke="#ddd"/>
+  <text x="504" y="582" class="small" font-weight="bold">Jak se main a ISR „domlouvají“:</text>
+  <text x="504" y="604" class="small">1. Neexistuje přímé volání mezi main a ISR.</text>
+  <text x="504" y="624" class="small">2. Jediným pojítkem je proměnná pocitadlo.</text>
+  <text x="504" y="644" class="small">3. ISR ji mění <tspan fill="#d1361f">(++ / --)</tspan>, když se stiskne tlačítko.</text>
+  <text x="504" y="664" class="small">4. main ji neustále čte <tspan fill="#1f6fd1">(cisla[pocitadlo])</tspan></text>
+  <text x="504" y="684" class="small">   a výsledek posílá na PORTB → displej.</text>
+  <text x="504" y="706" class="tiny">Proto musí být volatile – jinak by ji main mohl držet v registru.</text>
+
+  <!-- ================================================================ -->
+  <!-- ===== Panel: ISR ===== -->
+  <rect class="panel" x="950" y="80" width="420" height="655" rx="10"/>
+  <rect x="950" y="80" width="420" height="36" rx="10" fill="#d1361f"/>
+  <rect x="950" y="100" width="420" height="16" fill="#d1361f"/>
+  <text x="1160" y="104" text-anchor="middle" class="ptitle" fill="#fff">⚡ ISR(PCINT2_vect) – obsluha přerušení</text>
+
+  <!-- start -->
+  <rect class="boxO" x="1030" y="120" width="180" height="26" rx="13"/>
+  <text x="1120" y="138" text-anchor="middle" class="small" font-weight="bold">vstup do ISR (změna PK6/PK7)</text>
+  <line class="lnG" x1="1120" y1="146" x2="1120" y2="175"/>
+
+  <!-- D1 -->
+  <polygon class="box" points="1120,177 1200,205 1120,233 1040,205"/>
+  <text x="1120" y="203" text-anchor="middle" class="code" font-size="12">PK7 == 0 ?</text>
+  <text x="1120" y="217" text-anchor="middle" class="tiny">tlačítko „+“</text>
+  <line class="lnG" x1="1120" y1="233" x2="1120" y2="255"/>
+  <text x="1126" y="248" class="yes">ano</text>
+  <path class="lnG" d="M1200,205 H1300 V418 H1124"/>
+  <text x="1208" y="199" class="no">ne</text>
+
+  <!-- D2 -->
+  <polygon class="box" points="1120,257 1200,285 1120,313 1040,285"/>
+  <text x="1120" y="289" text-anchor="middle" class="code" font-size="12">pocitadlo &lt; 9 ?</text>
+  <line class="lnG" x1="1120" y1="313" x2="1120" y2="323"/>
+  <text x="1126" y="322" class="yes">ano</text>
+  <path class="lnG" d="M1200,285 H1260 V382 H1202"/>
+  <text x="1208" y="279" class="no">ne</text>
+
+  <rect class="boxR" x="1040" y="325" width="160" height="30" rx="5"/>
+  <text x="1120" y="345" text-anchor="middle" class="code" font-weight="bold">pocitadlo++;</text>
+  <line class="lnG" x1="1120" y1="355" x2="1120" y2="365"/>
+
+  <rect class="box" x="1040" y="367" width="160" height="30" rx="5"/>
+  <text x="1120" y="387" text-anchor="middle" class="code">_delay_ms(100);</text>
+  <line class="lnG" x1="1120" y1="397" x2="1120" y2="430"/>
+
+  <!-- D3 -->
+  <polygon class="box" points="1120,432 1200,460 1120,488 1040,460"/>
+  <text x="1120" y="458" text-anchor="middle" class="code" font-size="12">PK6 == 0 ?</text>
+  <text x="1120" y="472" text-anchor="middle" class="tiny">tlačítko „−“</text>
+  <line class="lnG" x1="1120" y1="488" x2="1120" y2="510"/>
+  <text x="1126" y="503" class="yes">ano</text>
+  <path class="lnG" d="M1200,460 H1300 V673 H1124"/>
+  <text x="1208" y="454" class="no">ne</text>
+
+  <!-- D4 -->
+  <polygon class="box" points="1120,512 1200,540 1120,568 1040,540"/>
+  <text x="1120" y="544" text-anchor="middle" class="code" font-size="12">pocitadlo &gt; 0 ?</text>
+  <line class="lnG" x1="1120" y1="568" x2="1120" y2="578"/>
+  <text x="1126" y="577" class="yes">ano</text>
+  <path class="lnG" d="M1200,540 H1260 V637 H1202"/>
+  <text x="1208" y="534" class="no">ne</text>
+
+  <rect class="boxR" x="1040" y="580" width="160" height="30" rx="5"/>
+  <text x="1120" y="600" text-anchor="middle" class="code" font-weight="bold">pocitadlo--;</text>
+  <line class="lnG" x1="1120" y1="610" x2="1120" y2="620"/>
+
+  <rect class="box" x="1040" y="622" width="160" height="30" rx="5"/>
+  <text x="1120" y="642" text-anchor="middle" class="code">_delay_ms(100);</text>
+  <line class="lnG" x1="1120" y1="652" x2="1120" y2="684"/>
+
+  <!-- end -->
+  <rect class="boxO" x="1030" y="686" width="180" height="28" rx="14"/>
+  <text x="1120" y="705" text-anchor="middle" class="small" font-weight="bold">reti → návrat do main</text>
+
+  <text x="966" y="140" class="tiny">čte PINK</text>
+  <text x="966" y="400" class="tiny" fill="#a05000">~ odrušení</text>
+  <text x="966" y="412" class="tiny" fill="#a05000">zákmitů</text>
+
+  <!-- ================================================================ -->
+  <!-- ===== Vazby mezi panely ===== -->
+
+  <!-- ISR zapisuje pocitadlo -->
+  <path class="lnR" d="M1040,340 H920 V168 H862"/>
+  <path class="lnR" d="M1040,595 H935 V196 H862"/>
+  <text x="916" y="160" class="small" fill="#d1361f" font-weight="bold" text-anchor="middle">zápis</text>
+
+  <!-- main čte cisla[pocitadlo] -->
+  <path class="lnB" d="M492,348 H440 V555 H352"/>
+  <text x="436" y="460" class="small" fill="#1f6fd1" font-weight="bold" transform="rotate(-90 436 460)" text-anchor="middle">čtení cisla[pocitadlo]</text>
+
+  <!-- main -> PORTB -> displej -->
+  <path class="lnB" d="M300,580 V598 H395 V800 H332"/>
+  <text x="400" y="770" class="small" fill="#1f6fd1" font-weight="bold">PORTB</text>
+
+  <!-- ================================================================ -->
+  <!-- ===== Spodní řada: hardware ===== -->
+
+  <!-- Displej -->
+  <rect class="panel" x="30" y="760" width="350" height="180" rx="10"/>
+  <text x="45" y="784" class="ptitle" font-size="15">Výstup: 7segmentový displej</text>
+  <rect x="50" y="800" width="80" height="120" rx="6" fill="#222"/>
+  <g transform="translate(65,818)">
+    <polygon class="segOn"  points="8,0 42,0 36,6 14,6"/>
+    <polygon class="segOn"  points="44,2 44,38 38,34 38,8"/>
+    <polygon class="segOn"  points="44,42 44,78 38,72 38,46"/>
+    <polygon class="segOn"  points="8,80 42,80 36,74 14,74"/>
+    <polygon fill="#3a3a3a" points="6,42 6,78 12,72 12,46"/>
+    <polygon fill="#3a3a3a" points="6,2 6,38 12,34 12,8"/>
+    <polygon class="segOn"  points="10,40 14,37 36,37 40,40 36,43 14,43"/>
+  </g>
+  <text x="145" y="818" class="small">PORTB (PB0–PB7) → segmenty a–g, dp</text>
+  <text x="145" y="836" class="small">aktivní v log. 0 (společná anoda)</text>
+  <text x="145" y="862" class="small">PORTD = 1101 1111</text>
+  <text x="145" y="880" class="small">→ PD5 = 0 vybírá jednu pozici</text>
+  <text x="145" y="906" class="tiny">(nastaveno jednou v main, dál se nemění –</text>
+  <text x="145" y="920" class="tiny"> žádný multiplex, svítí jedna číslice)</text>
+
+  <!-- Tlačítka -->
+  <rect class="panel" x="470" y="760" width="420" height="180" rx="10"/>
+  <text x="485" y="784" class="ptitle" font-size="15">Vstup: tlačítka na PORTK</text>
+  <!-- tlačítko + -->
+  <g transform="translate(500,805)">
+    <rect width="150" height="58" rx="8" fill="#fff" stroke="#3a8a3a" stroke-width="1.6"/>
+    <circle cx="30" cy="29" r="18" fill="#3a8a3a"/><text x="30" y="36" text-anchor="middle" fill="#fff" font-size="22" font-weight="bold">+</text>
+    <text x="58" y="24" class="code" font-weight="bold">PK7</text>
+    <text x="58" y="42" class="tiny">PCINT23</text>
+  </g>
+  <!-- tlačítko - -->
+  <g transform="translate(670,805)">
+    <rect width="150" height="58" rx="8" fill="#fff" stroke="#b02020" stroke-width="1.6"/>
+    <circle cx="30" cy="29" r="18" fill="#b02020"/><text x="30" y="36" text-anchor="middle" fill="#fff" font-size="22" font-weight="bold">−</text>
+    <text x="58" y="24" class="code" font-weight="bold">PK6</text>
+    <text x="58" y="42" class="tiny">PCINT22</text>
+  </g>
+  <text x="485" y="890" class="small">stisk = log. 0 (ISR testuje !(PINK &amp; (1&lt;&lt;PINKx)))</text>
+  <text x="485" y="908" class="tiny">interní pull-upy nejsou zapnuty (PORTK = 0) → předpokládá se externí pull-up</text>
+  <text x="485" y="924" class="tiny">přerušení vzniká při stisku i při uvolnění (každá změna úrovně)</text>
+
+  <path class="lnO" d="M820,834 H958"/>
+  <text x="890" y="826" class="small" fill="#e08a00" font-weight="bold" text-anchor="middle">změna</text>
+
+  <!-- Řetěz přerušení -->
+  <rect class="panel" x="950" y="760" width="420" height="180" rx="10"/>
+  <text x="965" y="784" class="ptitle" font-size="15">Cesta přerušení v MCU</text>
+
+  <rect class="boxO" x="962" y="805" width="118" height="58" rx="6"/>
+  <text x="1021" y="826" text-anchor="middle" class="code" font-weight="bold">PCMSK2</text>
+  <text x="1021" y="842" text-anchor="middle" class="tiny">bity 23, 22 = 1</text>
+  <text x="1021" y="855" text-anchor="middle" class="tiny">(který pin)</text>
+  <circle class="badge" cx="1072" cy="808" r="9"/><text class="badgeT" x="1072" y="812">B</text>
+
+  <line class="lnO" x1="1080" y1="834" x2="1093" y2="834"/>
+  <rect class="boxO" x="1095" y="805" width="118" height="58" rx="6"/>
+  <text x="1154" y="826" text-anchor="middle" class="code" font-weight="bold">PCICR</text>
+  <text x="1154" y="842" text-anchor="middle" class="tiny">PCIE2 = 1</text>
+  <text x="1154" y="855" text-anchor="middle" class="tiny">(skupina PORTK)</text>
+  <circle class="badge" cx="1205" cy="808" r="9"/><text class="badgeT" x="1205" y="812">A</text>
+
+  <line class="lnO" x1="1213" y1="834" x2="1226" y2="834"/>
+  <rect class="boxO" x="1228" y="805" width="118" height="58" rx="6"/>
+  <text x="1287" y="826" text-anchor="middle" class="code" font-weight="bold">SREG.I</text>
+  <text x="1287" y="842" text-anchor="middle" class="tiny">sei()</text>
+  <text x="1287" y="855" text-anchor="middle" class="tiny">(globálně)</text>
+  <circle class="badge" cx="1338" cy="808" r="9"/><text class="badgeT" x="1338" y="812">C</text>
+
+  <text x="965" y="890" class="small">Všechny tři podmínky splněny → CPU přeruší main,</text>
+  <text x="965" y="908" class="small">uloží návratovou adresu a skočí na <tspan class="code" font-weight="bold">PCINT2_vect</tspan>.</text>
+  <text x="965" y="926" class="tiny">Během ISR jsou další přerušení zakázána (I = 0).</text>
+
+  <!-- výstup řetězu -> ISR -->
+  <path class="lnO" d="M1346,834 H1386 V133 H1212"/>
+  <text x="1380" y="500" class="small" fill="#e08a00" font-weight="bold" transform="rotate(-90 1380 500)" text-anchor="middle">⚡ vyvolání ISR</text>
+
+  <!-- návrat z ISR do main (časově) -->
+  <text x="1120" y="728" text-anchor="middle" class="tiny" fill="#a05000">→ main pokračuje ve while(1)</text>
+
+  <!-- ================================================================ -->
+  <!-- ===== Časová osa ===== -->
+  <rect class="panel" x="30" y="965" width="1340" height="150" rx="10"/>
+  <text x="45" y="988" class="ptitle" font-size="15">Časový průběh (příklad: stisk a uvolnění tlačítka „+“, pocitadlo 2 → 3)</text>
+
+  <text x="110" y="1032" text-anchor="end" class="small" font-weight="bold" fill="#1f6fd1">main</text>
+  <text x="110" y="1067" text-anchor="end" class="small" font-weight="bold" fill="#d1361f">ISR</text>
+  <line x1="120" y1="1085" x2="1350" y2="1085" stroke="#999" marker-end="url(#aGray)"/>
+  <text x="1350" y="1101" text-anchor="end" class="tiny">čas</text>
+
+  <!-- main úseky -->
+  <rect x="120" y="1018" width="280" height="22" fill="#cfe1f8" stroke="#1f6fd1"/>
+  <text x="260" y="1033" text-anchor="middle" class="tiny" fill="#123">PORTB = cisla[2] … (displej „2“)</text>
+  <rect x="400" y="1018" width="260" height="22" fill="#eee" stroke="#bbb" stroke-dasharray="3 3"/>
+  <text x="530" y="1033" text-anchor="middle" class="tiny">main stojí</text>
+  <rect x="660" y="1018" width="360" height="22" fill="#cfe1f8" stroke="#1f6fd1"/>
+  <text x="840" y="1033" text-anchor="middle" class="tiny" fill="#123">PORTB = cisla[3] … (displej „3“)</text>
+  <rect x="1020" y="1018" width="22" height="22" fill="#eee" stroke="#bbb" stroke-dasharray="3 3"/>
+  <rect x="1042" y="1018" width="300" height="22" fill="#cfe1f8" stroke="#1f6fd1"/>
+  <text x="1192" y="1033" text-anchor="middle" class="tiny" fill="#123">PORTB = cisla[3] … (displej „3“)</text>
+
+  <!-- ISR úseky -->
+  <rect x="400" y="1053" width="260" height="22" fill="#f8d4cf" stroke="#d1361f"/>
+  <text x="530" y="1068" text-anchor="middle" class="tiny" fill="#511">PK7=0 → pocitadlo++ ; _delay_ms(100)</text>
+  <rect x="1020" y="1053" width="22" height="22" fill="#f8d4cf" stroke="#d1361f"/>
+
+  <!-- události -->
+  <line x1="400" y1="1000" x2="400" y2="1085" stroke="#e08a00" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="404" y="1012" class="tiny" fill="#a05000" font-weight="bold">⚡ stisk „+“ (PK7: 1→0)</text>
+  <line x1="1020" y1="1000" x2="1020" y2="1085" stroke="#e08a00" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="1024" y="1012" class="tiny" fill="#a05000" font-weight="bold">⚡ uvolnění (PK7: 0→1)</text>
+  <text x="1048" y="1068" class="tiny" fill="#511">ISR znovu, ale obě podmínky nesplněny → nic se nezmění</text>
+  <text x="665" y="1068" class="tiny" fill="#511">reti ↩</text>
+  <text x="130" y="1068" class="tiny">(ISR neběží)</text>
+
+  <!-- ===== Poznámky ===== -->
+  <text x="30" y="1145" class="small" font-weight="bold">Poznámky k návrhu:</text>
+  <text x="30" y="1166" class="small">• _delay_ms(100) přímo v ISR slouží jako jednoduché odrušení zákmitů tlačítka; po tuto dobu ale stojí hlavní smyčka i ostatní přerušení.</text>
+  <text x="30" y="1186" class="small">• Přerušení PCINT reaguje na KAŽDOU změnu úrovně → ISR běží při stisku i uvolnění; proto se v ISR testuje, zda je pin opravdu v log. 0.</text>
+  <text x="30" y="1206" class="small">• Čtení pocitadlo v main je 8bitové (atomické), proto zde není potřeba zakazovat přerušení kolem čtení.</text>
+  <text x="30" y="1226" class="small">• Hodnota je omezena na 0–9 (if pocitadlo &lt; 9 / &gt; 0), i když tabulka cisla[] obsahuje i znaky A–F.</text>
+  <text x="30" y="1246" class="small">• Komentář „//todo“ u PCICR: řádek je funkční – povoluje skupinu pin-change přerušení PCINT16–23 (piny PK0–PK7).</text>
+</svg>
