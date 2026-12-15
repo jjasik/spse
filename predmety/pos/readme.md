@@ -158,3 +158,5 @@ CCNA2:
 | 4.4.9 Lab - Troubleshoot Inter-VLAN Routing                  | Ano           | Ano  |                           | Ne         |
 | 4.5.1 Packet Tracer - Inter-VLAN Routing Challenge           | Ano           | Ne   |                           | Ne         |
 | 4.5.2 Lab - Implement Inter-VLAN Routing                     | Ne            | Ano  |                           | Ne         |
+| 5.1.9 Packet Tracer - Investigate STP Loop Prevention        | Ano           | Ne   |                           | Ano        |
+|                                                              |               |      |                           |            |
