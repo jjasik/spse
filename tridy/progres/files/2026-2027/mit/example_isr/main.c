@@ -13,8 +13,8 @@ int main(void)
 	DDRD = 0xff; //aktivace jedne pozice 7segmentu
 	PORTD = 0b11011111; //vyberu si jednu pozici ze 7segmentu (a tu aktivuji)
 	
-	PCICR |= (1 << PCIE2); //todo
-	PCMSK2 |= (1 << PCINT23) | (1 << PCINT22);
+	PCICR |= (1 << PCIE2); //zapnu preruseni pri zmene pinu
+	PCMSK2 |= (1 << PCINT23) | (1 << PCINT22);//povolim preruseni od dvou vstupu
 	sei();
 
     while (1) 
